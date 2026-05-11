@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Lee Kang Geon · Resume · Issue 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --p: #F4F2EC;
+      --i: #1A1814;
+      --a: #5F5E5A;
+      --r: #C0392B;
+      --g: #FCDE5A;
+      --hair: 0.5px solid #1A1814;
+      --fd: 'Cormorant Garamond', serif;
+      --fb: 'Noto Sans KR', sans-serif;
+      --fm: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background: white;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--p);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+
+    @media print {
+      .page { page-break-after: always; }
+      .page:last-child { page-break-after: auto; }
+    }
+
+    /* ── Base ────────────────────────────────────── */
+    .mono {
+      font-family: var(--fm);
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--a);
+    }
+    .mono-red { color: var(--r); }
+    .mono-ink { color: var(--i); }
+
+    /* ── Running Header ──────────────────────────── */
+    .rh {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 28px 7px 16px;
+      border-bottom: var(--hair);
+      flex-shrink: 0;
+    }
+
+    .rh-left {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: -0.01em;
+      color: var(--i);
+    }
+
+    /* ── Section Strip ───────────────────────────── */
+    .sstrip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 28px 6px 16px;
+      border-bottom: var(--hair);
+      flex-shrink: 0;
+    }
+
+    /* ── Content ─────────────────────────────────── */
+    .content {
+      flex: 1;
+      padding: 16px 32px 10px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Watermark ───────────────────────────────── */
+    .wm {
+      position: absolute;
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 240px;
+      line-height: 1;
+      color: var(--i);
+      opacity: 0.035;
+      user-select: none;
+      pointer-events: none;
+      top: -20px;
+      left: -10px;
+    }
+
+    /* ── Section Heading ─────────────────────────── */
+    .sh {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 6px;
+      border-bottom: var(--hair);
+      margin-bottom: 10px;
+    }
+
+    .sh-title {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--i);
+    }
+
+    /* ── Footer ──────────────────────────────────── */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 28px 7px 16px;
+      border-top: var(--hair);
+      flex-shrink: 0;
+    }
+
+    /* ── Spine ───────────────────────────────────── */
+    .spine {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      font-family: var(--fm);
+      font-size: 7px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--a);
+    }
+
+    /* ── Hero Block ──────────────────────────────── */
+    .hero-quote {
+      border-left: 2px solid var(--i);
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-quote-text {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--i);
+    }
+
+    .hero-quote-red {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--r);
+    }
+
+    .hero-quote-attr {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--a);
+      margin-top: 4px;
+    }
+
+    .hero-meta {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      letter-spacing: 1.5px;
+      color: var(--a);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-h1 {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 46px;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--i);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub {
+      font-family: var(--fb);
+      font-size: 10px;
+      line-height: 1.55;
+      color: var(--i);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-h2 {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 40px;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--i);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Data Table ──────────────────────────────── */
+    .dt-label {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      letter-spacing: 1px;
+      color: var(--a);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .dt-val {
+      font-family: var(--fb);
+      font-size: 10px;
+      line-height: 1.45;
+      color: var(--i);
+      margin-bottom: 8px;
+    }
+
+    .dt-val-it {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.2;
+      color: var(--i);
+      margin-bottom: 8px;
+    }
+
+    .dt-note {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--r);
+      margin-top: -5px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Award Card ──────────────────────────────── */
+    .award {
+      border: var(--hair);
+      padding: 8px 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .award-num {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 28px;
+      color: var(--i);
+      opacity: 0.1;
+      line-height: 1;
+    }
+
+    .award-date {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      letter-spacing: 1px;
+      color: var(--r);
+      margin-bottom: 3px;
+    }
+
+    .award-title {
+      font-family: var(--fb);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--i);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .award-org {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--a);
+    }
+
+    /* ── Cert Item ───────────────────────────────── */
+    .cert {
+      flex: 1;
+      border: var(--hair);
+      padding: 8px 10px;
+    }
+
+    .cert-name {
+      font-family: var(--fb);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--i);
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+
+    .cert-org {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--a);
+      margin-bottom: 3px;
+    }
+
+    .cert-status {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--r);
+    }
+
+    /* ── NCS Card ────────────────────────────────── */
+    .ncs-card {
+      border: var(--hair);
+      padding: 10px 12px;
+      flex: 1;
+    }
+
+    .ncs-subject {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      letter-spacing: 1px;
+      color: var(--a);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .ncs-units {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 11px;
+      color: var(--i);
+      margin-bottom: 8px;
+    }
+
+    .ncs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 0.5px solid rgba(26,24,20,0.15);
+    }
+
+    .ncs-row:last-of-type { border-bottom: none; }
+
+    .ncs-sem { font-family: var(--fm); font-size: 8px; color: var(--a); }
+
+    .ncs-score-wrap { display: flex; align-items: baseline; gap: 3px; }
+
+    .ncs-score {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--i);
+    }
+
+    .ncs-grade { font-family: var(--fm); font-size: 8px; color: var(--a); }
+
+    .ncs-arrow {
+      font-family: var(--fm);
+      font-size: 8px;
+      color: var(--a);
+      text-align: center;
+      padding: 1px 0;
+    }
+
+    .ncs-delta {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--r);
+      padding-top: 5px;
+    }
+
+    /* ── Grade Table ─────────────────────────────── */
+    .grade-year {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      letter-spacing: 1px;
+      color: var(--r);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
+      border-bottom: var(--hair);
+    }
+
+    .grade-row {
+      display: grid;
+      grid-template-columns: 1fr 56px 22px 28px;
+      gap: 0 6px;
+      padding: 3px 0;
+      border-bottom: 0.5px solid rgba(26,24,20,0.1);
+      align-items: baseline;
+    }
+
+    .grade-row:last-child { border-bottom: none; }
+
+    .grade-subj { font-family: var(--fb); font-size: 9px; color: var(--i); }
+    .grade-score { font-family: var(--fd); font-style: italic; font-size: 11px; text-align: right; color: var(--i); }
+    .grade-letter { font-family: var(--fm); font-size: 8px; color: var(--r); text-align: center; }
+    .grade-rank { font-family: var(--fm); font-size: 8px; color: var(--a); text-align: right; }
+
+    /* ── Prose ───────────────────────────────────── */
+    .note-box {
+      border: var(--hair);
+      padding: 8px 10px;
+      background: rgba(26,24,20,0.025);
+    }
+
+    .note-label {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--r);
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .note-heading {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--i);
+      margin-bottom: 5px;
+    }
+
+    .note-body {
+      font-family: var(--fb);
+      font-size: 9px;
+      line-height: 1.6;
+      color: var(--i);
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+
+    .tag {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--a);
+      border: var(--hair);
+      padding: 1.5px 5px;
+    }
+
+    /* ── Project Card ────────────────────────────── */
+    .proj {
+      border: var(--hair);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .proj-num {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--i);
+      opacity: 0.08;
+      position: absolute;
+      bottom: -8px;
+      right: 8px;
+    }
+
+    .proj-year { font-family: var(--fm); font-size: 7.5px; color: var(--r); }
+
+    .proj-title {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--i);
+    }
+
+    .proj-subtitle { font-family: var(--fb); font-size: 9.5px; color: var(--a); }
+
+    .proj-type {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--a);
+      border: var(--hair);
+      padding: 1.5px 5px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .proj-role {
+      font-family: var(--fb);
+      font-size: 9.5px;
+      color: var(--i);
+      line-height: 1.45;
+    }
+
+    .proj-tech { display: flex; flex-wrap: wrap; gap: 3px; }
+
+    .proj-tag {
+      font-family: var(--fm);
+      font-size: 7px;
+      color: var(--a);
+      border: 0.5px solid rgba(95,94,90,0.5);
+      padding: 1px 4px;
+    }
+
+    /* ── Skills ──────────────────────────────────── */
+    .skill-cat { font-family: var(--fm); font-size: 7.5px; color: var(--r); letter-spacing: 1px; margin-bottom: 3px; }
+    .skill-items { font-family: var(--fb); font-size: 9.5px; color: var(--i); line-height: 1.6; }
+
+    /* ── Gold Closing ────────────────────────────── */
+    .gold-box {
+      background: var(--g);
+      padding: 14px 20px;
+      text-align: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .closing-main {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--i);
+      margin-bottom: 4px;
+    }
+    .closing-sub {
+      font-family: var(--fm);
+      font-size: 7.5px;
+      color: var(--i);
+      opacity: 0.65;
+      letter-spacing: 1.5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 1 — THE SUBJECT
+     Personal · School · Awards · Certifications
+     ═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Running header -->
+  <div class="rh">
+    <span class="rh-left">Lee Kang Geon · An Issue</span>
+    <span class="mono">VOL.01 · ISSUE 01 · SS 26 · RESUME</span>
+  </div>
+
+  <!-- Section strip -->
+  <div class="sstrip">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="mono mono-red">RESUME 01 / 04</span>
+      <span class="mono" style="color:rgba(26,24,20,0.3)">—</span>
+      <span class="mono mono-ink">THE SUBJECT</span>
+    </div>
+    <span class="mono">VOL.01</span>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <div class="wm">01</div>
+    <div class="spine">RESUME · ISSUE 01 · SS 26</div>
+
+    <!-- Hero quote -->
+    <div class="hero-quote" style="margin-bottom:10px;">
+      <div style="font-size:11px;font-family:var(--fm);color:var(--a);margin-bottom:3px;">&#x275D;</div>
+      <div class="hero-quote-text">런웨이에 오르는 모델은, 다른 모델보다 <span class="hero-quote-red">0.1cm 다르다.</span></div>
+      <div class="hero-quote-attr">— 「악마는 프라다를 입는다」</div>
+    </div>
+
+    <!-- Meta + Headline -->
+    <div class="hero-meta">AGE 19 · 3RD YEAR · SEMYUNG IT HIGH · AI SOFTWARE · BACKEND · AWS · K8S</div>
+    <div class="hero-h1">Lee Kang Geon,<br><em style="font-style:italic;font-family:var(--fd);">in five parts.</em></div>
+    <div class="hero-sub">나는 AI를 쓰는 사람이 아니라, 사람을 돕는 AI를 만드는 사람이 되고 싶었다.</div>
+
+    <!-- 01 · The Subject -->
+    <div class="sh">
+      <div class="sh-title">01 · The Subject</div>
+      <span class="mono">PERSONAL · ACADEMIC</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-bottom:14px;position:relative;z-index:1;">
+      <!-- Left col -->
+      <div>
+        <div class="dt-label">NAME · 성명</div>
+        <div class="dt-val-it">이강건 · Lee Kang Geon</div>
+
+        <div class="dt-label">BORN · 생년월일</div>
+        <div class="dt-val">2008. 11. 25.</div>
+
+        <div class="dt-label">RESIDENCE · 주소</div>
+        <div class="dt-val">경기도 고양시 덕양구 푸른마을로 15</div>
+
+        <div class="dt-label">CONTACT</div>
+        <div class="dt-val">ppdpp9988@gmail.com<br>github.com/Cherrytastdonut</div>
+      </div>
+
+      <!-- Right col -->
+      <div>
+        <div class="dt-label">CURRENT · 현 학적</div>
+        <div class="dt-val-it" style="font-size:12px;">세명컴퓨터고등학교<br>인공지능소프트웨어과 3학년</div>
+
+        <div class="dt-label">TIMELINE · 학적 변동</div>
+        <div class="dt-val">
+          2024.01.05 — 목암중학교 졸업<br>
+          2024.03.01 — 봉일천고등학교 입학<br>
+          2025.03.31 — 세명컴퓨터고등학교 전입학
+        </div>
+        <div class="dt-note">&#x2192; 진로 결정의 결단: 교사 → 백엔드 개발자</div>
+
+        <div class="dt-label">ATTENDANCE · 출결</div>
+        <div class="dt-val">1학년 · 190일 · 개근<br>2학년 · 190일 · 결석 1</div>
+      </div>
+    </div>
+
+    <!-- 02 · Awards -->
+    <div class="sh">
+      <div class="sh-title">02 · Awards</div>
+      <span class="mono">N = 6 · 2024 — 2026</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;position:relative;z-index:1;">
+      <div class="award">
+        <div class="award-num">01</div>
+        <div class="award-date">2024.11.04</div>
+        <div class="award-title">학생독립운동기념일<br>모범학생표창 (봉사부문)</div>
+        <div class="award-org">봉일천고 · 1학년 270명</div>
+      </div>
+      <div class="award">
+        <div class="award-num">02</div>
+        <div class="award-date">2025.07.16 · 4위</div>
+        <div class="award-title">미디어 콘텐츠<br>창작 공모전 장려상</div>
+        <div class="award-org">세명IT고 · 전교생</div>
+      </div>
+      <div class="award">
+        <div class="award-num">03</div>
+        <div class="award-date">2026.01.12</div>
+        <div class="award-title">선행상</div>
+        <div class="award-org">세명IT고 · 421명</div>
+      </div>
+      <div class="award">
+        <div class="award-num">04</div>
+        <div class="award-date">2026.01.13</div>
+        <div class="award-title">교과우수상<br>(화법과 작문)</div>
+        <div class="award-org">세명IT고 · 수강자</div>
+      </div>
+      <div class="award">
+        <div class="award-num">05</div>
+        <div class="award-date">2025 · 준우승</div>
+        <div class="award-title">해커톤 준우승<br>더 간편해진 키오스크</div>
+        <div class="award-org">공학도서관S</div>
+      </div>
+      <div class="award">
+        <div class="award-num">06</div>
+        <div class="award-date">2026 · 3위</div>
+        <div class="award-title">포트폴리오<br>경진대회 3등</div>
+        <div class="award-org">세명컴퓨터고 · 교내</div>
+      </div>
+    </div>
+
+    <!-- 03 · Certifications -->
+    <div class="sh" style="margin-top:6px;">
+      <div class="sh-title">03 · Certifications</div>
+      <span class="mono">ACQUIRED · PENDING</span>
+    </div>
+
+    <div style="display:flex;gap:6px;position:relative;z-index:1;">
+      <div class="cert">
+        <div class="cert-name">AICE Basic</div>
+        <div class="cert-org">KT · 한국경제신문</div>
+        <div class="cert-status">취득</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">정보처리기능사 필기</div>
+        <div class="cert-org">한국산업인력공단</div>
+        <div class="cert-status">합격</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">정보처리기능사 실기</div>
+        <div class="cert-org">한국산업인력공단</div>
+        <div class="cert-status" style="color:var(--a);">시험 예정 — 2026.05</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">파워포인트 · 한글</div>
+        <div class="cert-org">대한상공회의소</div>
+        <div class="cert-status">취득</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="mono">01 / 04 · LEE KANG GEON · RESUME</span>
+    <span class="mono">designed and built by the subject</span>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 2 — THE EVIDENCE
+     NCS · Grades
+     ═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="rh">
+    <span class="rh-left">Lee Kang Geon · An Issue</span>
+    <span class="mono">VOL.01 · ISSUE 01 · SS 26 · RESUME</span>
+  </div>
+
+  <div class="sstrip">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="mono mono-red">RESUME 02 / 04</span>
+      <span class="mono" style="color:rgba(26,24,20,0.3)">—</span>
+      <span class="mono mono-ink">THE EVIDENCE</span>
+    </div>
+    <span class="mono" style="font-style:italic;font-family:var(--fd);text-transform:none;letter-spacing:0;font-size:10px;color:var(--i);">NCS · Grades · the curve.</span>
+  </div>
+
+  <div class="content">
+
+    <div class="wm">02</div>
+    <div class="spine">RESUME · ISSUE 01 · SS 26</div>
+
+    <!-- Hero -->
+    <div class="hero-h2" style="margin-bottom:6px;position:relative;z-index:1;">The recovery<br>curve, <em style="color:var(--r);font-style:italic;font-family:var(--fd);">in data.</em></div>
+    <div class="hero-sub" style="position:relative;z-index:1;">6.0 → 2.0 → 4.07 의 회복은 추상이 아니다. NCS 능력단위 점수가 그 곡선의 증거다.</div>
+    <div class="hero-meta" style="margin-bottom:14px;">NCS · 6 UNITS &nbsp; 2 SEMESTERS &nbsp; VISIBLE GROWTH</div>
+
+    <!-- 04 · NCS Performance -->
+    <div class="sh">
+      <div class="sh-title">04 · NCS Performance</div>
+      <span class="mono">FIG.01 · THE CURVE</span>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:14px;position:relative;z-index:1;">
+
+      <!-- DB Engineering -->
+      <div class="ncs-card">
+        <div class="ncs-subject">DB Engineering</div>
+        <div class="ncs-units">SQL 작성 → SQL 활용</div>
+        <div class="ncs-row">
+          <span class="ncs-sem">2-1</span>
+          <div class="ncs-score-wrap"><span class="ncs-score">90</span><span class="ncs-grade">A</span></div>
+        </div>
+        <div class="ncs-arrow">↓</div>
+        <div class="ncs-row">
+          <span class="ncs-sem">2-2</span>
+          <div class="ncs-score-wrap"><span class="ncs-score">78</span><span class="ncs-grade">C</span></div>
+        </div>
+        <div class="ncs-delta">SHIFT TO ACTIVE</div>
+      </div>
+
+      <!-- Applied SW -->
+      <div class="ncs-card">
+        <div class="ncs-subject">Applied SW</div>
+        <div class="ncs-units">프로그래밍 · 응용SW 기초</div>
+        <div class="ncs-row">
+          <span class="ncs-sem">2-1</span>
+          <div class="ncs-score-wrap"><span class="ncs-score">76</span><span class="ncs-grade">C</span></div>
+        </div>
+        <div class="ncs-arrow">↑</div>
+        <div class="ncs-row">
+          <span class="ncs-sem">2-2</span>
+          <div class="ncs-score-wrap"><span class="ncs-score" style="color:var(--r);">95</span><span class="ncs-grade" style="color:var(--r);">A</span></div>
+        </div>
+        <div class="ncs-delta">+19 · C → A</div>
+      </div>
+
+      <!-- Big Data -->
+      <div class="ncs-card">
+        <div class="ncs-subject">Big Data</div>
+        <div class="ncs-units">분석 기초 · 전처리</div>
+        <div class="ncs-row">
+          <span class="ncs-sem">2-1</span>
+          <div class="ncs-score-wrap"><span class="ncs-score">84</span><span class="ncs-grade">B</span></div>
+        </div>
+        <div class="ncs-arrow">↑</div>
+        <div class="ncs-row">
+          <span class="ncs-sem">2-2</span>
+          <div class="ncs-score-wrap"><span class="ncs-score" style="color:var(--r);">93</span><span class="ncs-grade" style="color:var(--r);">A</span></div>
+        </div>
+        <div class="ncs-delta">+9 · B → A</div>
+      </div>
+
+    </div>
+
+    <div style="font-family:var(--fd);font-style:italic;font-size:11px;color:var(--i);margin-bottom:16px;line-height:1.5;position:relative;z-index:1;">
+      한 학기에 두 영역에서 등급이 <strong>상승</strong>했다. 응용SW는 C에서 A로, 빅데이터는 B에서 A로. <em style="color:var(--r);">아직 끝나지 않은 상승의 곡선이다.</em>
+    </div>
+
+    <!-- 05 · Grades -->
+    <div class="sh">
+      <div class="sh-title">05 · Grades</div>
+      <span class="mono">2024 — 2025 · YEAR 1 · YEAR 2</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px;position:relative;z-index:1;">
+
+      <!-- Left column: Year 2 -->
+      <div>
+        <div class="grade-year">YEAR 2 · 세명컴퓨터고 · AI소프트웨어과 · 2025</div>
+        <div class="grade-row">
+          <span class="grade-subj">화법과 작문</span>
+          <span class="grade-score">94 / 71.2</span>
+          <span class="grade-letter">A</span>
+          <span class="grade-rank">1등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">수학 Ⅰ</span>
+          <span class="grade-score">97 / 74.9</span>
+          <span class="grade-letter">A</span>
+          <span class="grade-rank">1등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">DB 프로그래밍 · SQL작성</span>
+          <span class="grade-score">90 / 92.0</span>
+          <span class="grade-letter">A</span>
+          <span class="grade-rank">1등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">응용 프로그래밍 (2학기)</span>
+          <span class="grade-score">95 / 75.8</span>
+          <span class="grade-letter">A</span>
+          <span class="grade-rank">1등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">빅데이터 분석 · 전처리</span>
+          <span class="grade-score">93 / 83.6</span>
+          <span class="grade-letter">A</span>
+          <span class="grade-rank">1등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">문학 / 영어Ⅰ / 영어Ⅱ</span>
+          <span class="grade-score">90 / 93 / 93</span>
+          <span class="grade-letter">A</span>
+          <span class="grade-rank">2–3등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">수학Ⅱ · 한국사 1학기</span>
+          <span class="grade-score">96 / 83</span>
+          <span class="grade-letter">A · B</span>
+          <span class="grade-rank">2등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">일본어Ⅰ · 인공지능 기초</span>
+          <span class="grade-score">93 / 88</span>
+          <span class="grade-letter">A · B</span>
+          <span class="grade-rank">3등급</span>
+        </div>
+      </div>
+
+      <!-- Right column: Year 1 + Credits -->
+      <div>
+        <div class="grade-year">YEAR 1 · 봉일천고 · 2024</div>
+        <div class="grade-row">
+          <span class="grade-subj">과학탐구실험 (1·2학기)</span>
+          <span class="grade-score">88 · 94</span>
+          <span class="grade-letter">A</span>
+          <span class="grade-rank">1·2등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">통합과학 · 한국사 · 정보 · 통합사회</span>
+          <span class="grade-score">평균 82</span>
+          <span class="grade-letter">B</span>
+          <span class="grade-rank">4등급</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-subj">국어 · 수학 · 영어 · 기술가정</span>
+          <span class="grade-score">평균 75</span>
+          <span class="grade-letter">B–D</span>
+          <span class="grade-rank">5–6등급</span>
+        </div>
+        <div style="margin-top:12px;padding:8px 10px;border:var(--hair);">
+          <div style="font-family:var(--fm);font-size:7.5px;color:var(--a);margin-bottom:3px;">이수학점 누적</div>
+          <div style="font-family:var(--fd);font-style:italic;font-size:18px;color:var(--i);line-height:1;">118 학점</div>
+          <div style="font-family:var(--fm);font-size:7.5px;color:var(--a);margin-top:2px;">1학년 58 + 2학년 60</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="mono">02 / 04 · NCS · GRADES · THE CURVE</span>
+    <span class="mono">seoul · korea</span>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 3 — THE NARRATIVE
+     Inquiry · Teacher Notes · Skills
+     ═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="rh">
+    <span class="rh-left">Lee Kang Geon · An Issue</span>
+    <span class="mono">VOL.01 · ISSUE 01 · SS 26 · RESUME</span>
+  </div>
+
+  <div class="sstrip">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="mono mono-red">RESUME 03 / 04</span>
+      <span class="mono" style="color:rgba(26,24,20,0.3)">—</span>
+      <span class="mono mono-ink">THE NARRATIVE</span>
+    </div>
+    <span class="mono" style="font-style:italic;font-family:var(--fd);text-transform:none;letter-spacing:0;font-size:10px;color:var(--i);">Creative · Character · Skills</span>
+  </div>
+
+  <div class="content">
+
+    <div class="wm">03</div>
+    <div class="spine">RESUME · ISSUE 01 · SS 26</div>
+
+    <!-- Hero -->
+    <div class="hero-h2" style="margin-bottom:6px;position:relative;z-index:1;">What I built,<br><em style="color:var(--r);font-style:italic;font-family:var(--fd);">what they said.</em></div>
+    <div class="hero-sub" style="position:relative;z-index:1;margin-bottom:14px;">탐구는 추상이 아니다 — 교사들의 평가가 그 곡선의 또 다른 증거다.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px;position:relative;z-index:1;">
+
+      <!-- Left column -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <!-- 06 · The Inquiry -->
+        <div>
+          <div class="sh">
+            <div class="sh-title">06 · The Inquiry</div>
+            <span class="mono">PROBE · YEAR 2</span>
+          </div>
+          <div class="note-box">
+            <div class="note-label">2학년 진로활동 · 53시간 · 희망분야 웹 개발자</div>
+            <div class="note-heading">디지털 자아 AI · 정체성 탐구</div>
+            <div class="note-body">
+              '나'라는 존재의 본질과 내가 나일 수 있는 이유에 대해 깊이 고민함. 감정과 기억의 SNS 기록이 또 다른 자아처럼 느껴진 경험에서 출발하여, '공각기동대'의 「고스트」 개념과 「플루토」의 로봇 자아 형성을 분석함. 생성형 AI 모델의 개인화 튜닝, 벡터 DB 활용 기억 저장 시스템 구현, 감정 상태 분석 및 과거 회상 기능을 포함한 대화 시나리오를 설계함. 현재 기술의 한계와 윤리적 책임을 동시에 인식하며, 인간과 인공지능의 경계, 정체성의 본질을 균형 있게 탐구함.
+            </div>
+            <div class="tag-row">
+              <span class="tag">생성형 AI</span>
+              <span class="tag">벡터 DB</span>
+              <span class="tag">감정 분석</span>
+              <span class="tag">개인화 튜닝</span>
+              <span class="tag">AI 윤리</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 07 · The Curve in Words -->
+        <div>
+          <div class="sh">
+            <div class="sh-title">07 · The Curve, in Words</div>
+            <span class="mono">SW · 2-1 → 2-2 · C → A</span>
+          </div>
+          <div class="note-box">
+            <div class="note-label">응용 프로그래밍 개발 · 76(C) → 95(A)</div>
+            <div class="note-heading">기능 흐름 → 통합 시스템</div>
+            <div class="note-body">
+              <strong>2-1 (76점/C):</strong> 조건문, 반복문, 배열 등 기본 구조 작성과 오류 수정 과정에 지속적으로 참여. 디버깅으로 오류 해결 방안 탐색.<br>
+              <strong>2-2 (95점/A):</strong> 프로젝트로 몬스터 정보 DB 연동 + 랜덤 선택 로직으로 플레이 흐름 구성. 화면 전환 오류 시 파일명 충돌 원인 분석하여 수정하며 문제해결력을 보임.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right column -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <!-- 08 · The Character -->
+        <div>
+          <div class="sh">
+            <div class="sh-title">08 · The Character</div>
+            <span class="mono">TEACHER'S NOTE · YEAR 2</span>
+          </div>
+          <div class="note-box">
+            <div class="note-label">2학년 행동특성 · 인공지능코들러 동아리 · 자율동아리 인공지능문제탐구반</div>
+            <div class="note-heading">활발 · 성실 · 책임감 · 리더십</div>
+            <div class="note-body">
+              활발하고 밝으며, 명랑함. 급우들과 친화력이 좋으며 자신의 생각을 적극적으로 발표. 생활 속 작은 일도 본인의 경험으로 축적하여 자산으로 만듦. 모둠 활동에서 협동심과 배려로 분위기를 조성하여 이끌어가는 리더십을 갖춤. 동아리에서 '판례 및 법률 빅데이터 학습 기반 판결 시스템'을 구체화 — 사회적 쟁점을 기술로 해결하려는 관점이 평가됨. 긍정적이고 주도적인 태도를 유지한다면 리더십과 사회성을 두루 갖춘 인재로 성장할 것임.
+            </div>
+          </div>
+        </div>
+
+        <!-- 09 · Skills -->
+        <div>
+          <div class="sh">
+            <div class="sh-title">09 · Skills</div>
+            <span class="mono">TECH STACK · AS OF 2026</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;">
+            <div class="skill-group">
+              <div class="skill-cat">Languages</div>
+              <div class="skill-items">Python · JavaScript<br>TypeScript · Java</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Mobile</div>
+              <div class="skill-items">Kotlin · Android · Flutter</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Backend</div>
+              <div class="skill-items">Node.js · Java Spring<br>Flask · Express</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Database</div>
+              <div class="skill-items">MySQL · PostgreSQL<br>MongoDB</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Cloud</div>
+              <div class="skill-items">AWS EC2 · S3 · Lambda</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat">Frontend</div>
+              <div class="skill-items">React · Next.js<br>HTML · CSS</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="mono">03 / 04 · NARRATIVE · CHARACTER · SKILLS</span>
+    <span class="mono">seoul · korea · 2026</span>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 4 — THE WORK
+     4 Projects
+     ═══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="rh">
+    <span class="rh-left">Lee Kang Geon · An Issue</span>
+    <span class="mono">VOL.01 · ISSUE 01 · SS 26 · RESUME</span>
+  </div>
+
+  <div class="sstrip">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="mono mono-red">RESUME 04 / 04</span>
+      <span class="mono" style="color:rgba(26,24,20,0.3)">—</span>
+      <span class="mono mono-ink">THE WORK</span>
+    </div>
+    <span class="mono" style="font-style:italic;font-family:var(--fd);text-transform:none;letter-spacing:0;font-size:10px;color:var(--i);">Projects · Built · Shipped.</span>
+  </div>
+
+  <div class="content">
+
+    <div class="wm">04</div>
+    <div class="spine">RESUME · ISSUE 01 · SS 26</div>
+
+    <!-- Hero -->
+    <div class="hero-h2" style="margin-bottom:6px;position:relative;z-index:1;">Four things built.<br><em style="color:var(--r);font-style:italic;font-family:var(--fd);">Four problems solved.</em></div>
+    <div class="hero-sub" style="position:relative;z-index:1;margin-bottom:14px;">코드는 추상이 아니다 — 배포된 APK, 동작하는 WebSocket, 살아있는 커뮤니티가 그 증거다.</div>
+
+    <!-- Projects 2×2 grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:180mm;position:relative;z-index:1;">
+
+      <!-- 01 · Sign-Talker -->
+      <div class="proj">
+        <div class="proj-num">01</div>
+        <div>
+          <div class="proj-year">2025 · TEAM PROJECT</div>
+          <div class="proj-title">Sign-Talker</div>
+          <div class="proj-subtitle">수어로 통화하다</div>
+        </div>
+        <div style="height:0.5px;background:var(--i);opacity:0.15;"></div>
+        <div class="proj-role">
+          수어 동작을 카메라로 실시간 인식해 음성으로 변환, 수어 사용자와 청자가 전화로 직접 대화할 수 있는 Android 앱. <strong>통화 UI 전체 · WebSocket 실시간 연결 · AWS EC2 서버 배포 전담.</strong> AI 수어 인식 모듈은 팀원 개발.
+        </div>
+        <div class="proj-tech">
+          <span class="proj-tag">Android</span>
+          <span class="proj-tag">Kotlin</span>
+          <span class="proj-tag">WebSocket</span>
+          <span class="proj-tag">Flask</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">AWS EC2</span>
+          <span class="proj-tag">MediaPipe</span>
+        </div>
+        <div style="font-family:var(--fm);font-size:7.5px;color:var(--a);">github.com/Cherrytastdonut/Sign-App</div>
+      </div>
+
+      <!-- 02 · Map Blog -->
+      <div class="proj">
+        <div class="proj-num">02</div>
+        <div>
+          <div class="proj-year">2025 · SOLO PROJECT</div>
+          <div class="proj-title">Map Blog</div>
+          <div class="proj-subtitle">별이 GPS 핀이 되다</div>
+        </div>
+        <div style="height:0.5px;background:var(--i);opacity:0.15;"></div>
+        <div class="proj-role">
+          날짜마다 Google Maps 위치 핀을 찍어 추억을 기록하는 지도 기반 Android 블로그 앱. 캘린더에서 날짜 선택 → 그날의 지도 기록 전개. <strong>앱 설계 · UI · 데이터베이스 · 지도 연동 전체를 혼자 개발.</strong>
+        </div>
+        <div class="proj-tech">
+          <span class="proj-tag">Android</span>
+          <span class="proj-tag">Kotlin</span>
+          <span class="proj-tag">Google Maps API</span>
+          <span class="proj-tag">SQLite</span>
+        </div>
+        <div style="font-family:var(--fm);font-size:7.5px;color:var(--a);">APK 배포 완료</div>
+      </div>
+
+      <!-- 03 · 쉬리즈 -->
+      <div class="proj">
+        <div class="proj-num">03</div>
+        <div>
+          <div class="proj-year">2025 · TEAM PROJECT</div>
+          <div class="proj-title">쉬리즈</div>
+          <div class="proj-subtitle">한 잎의 풀이 분류된다</div>
+        </div>
+        <div style="height:0.5px;background:var(--i);opacity:0.15;"></div>
+        <div class="proj-role">
+          유튜브 쇼츠를 채널 · 테마 · 분위기로 자동 분류하는 AI 추천 시스템. <strong>분류 체계 설계 및 AI 학습용 데이터셋 구체화 담당.</strong> 사용자가 원하는 콘텐츠를 빠르게 찾을 수 있는 구조 설계.
+        </div>
+        <div class="proj-tech">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">TensorFlow</span>
+          <span class="proj-tag">YouTube Data API</span>
+          <span class="proj-tag">Flask</span>
+        </div>
+      </div>
+
+      <!-- 04 · SMC.community -->
+      <div class="proj">
+        <div class="proj-num">04</div>
+        <div>
+          <div class="proj-year">2024 · SOLO PROJECT</div>
+          <div class="proj-title">SMC.community</div>
+          <div class="proj-subtitle">철학자들이 사용자가 되다</div>
+        </div>
+        <div style="height:0.5px;background:var(--i);opacity:0.15;"></div>
+        <div class="proj-role">
+          세명컴퓨터고등학교 학생들을 위한 커뮤니티 사이트. 인공갤·모빌갤·게임갤·보안갤 갤러리 구조, 로그인·게시글 업로드 기능 포함. <strong>UI/UX 디자인 전체 담당 — 시각적 정체성과 사용자 흐름을 직접 설계.</strong>
+        </div>
+        <div class="proj-tech">
+          <span class="proj-tag">HTML</span>
+          <span class="proj-tag">CSS</span>
+          <span class="proj-tag">JavaScript</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">MySQL</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Closing gold box -->
+    <div class="gold-box" style="margin-top:8px;">
+      <div class="closing-main">이 이력서는 자기소개가 아닙니다.<br>그 발버둥 자체입니다.</div>
+      <div class="closing-sub">LEE KANG GEON · CHERRYTASTDONUT@GITHUB · PPDPP9988@GMAIL.COM</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="mono">04 / 04 · END OF ISSUE 01</span>
+    <span class="mono">SEOUL · KOREA · 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>

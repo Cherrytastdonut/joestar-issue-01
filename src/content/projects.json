@@ -1,0 +1,150 @@
+{
+  "projects": [
+    {
+      "id": "community",
+      "number": "01",
+      "title": "SMC.community",
+      "subtitle": "철학자들이 사용자가 되다",
+      "headline": "맨땅에서 시작한 기획: 필수 기능의 취사선택",
+      "summary": "세명컴퓨터고등학교 학생들을 위해 만든 커뮤니티 사이트입니다. 서브컬처와 IT가 결합된 플랫폼의 정체성을 시각적으로 구현했습니다. 인공갤·모빌갤·게임갤·보안갤의 갤러리 구조와 로그인·게시글 업로드 기능을 포함하며, UI/UX 디자인 전체를 담당했습니다.",
+      "narrative": "저의 첫 프로젝트는 코드를 짜는 것이 아닌, 사용자의 시선을 설계하는 UI/UX에서 시작되었습니다. 단순한 커뮤니티가 아닌 서브컬처와 IT가 결합된 플랫폼의 정체성을 시각적으로 구현했습니다. 이 경험은 훗날 제가 프론트엔드를 개발할 때 '사용자 중심의 사고'를 본능적으로 고려하게 만든 탄탄한 밑거름이 되었습니다.",
+      "growth_role": "UI/UX Design",
+      "role_details": [
+        "커뮤니티 UI/UX 와이어프레임 기획 및 이미지 디자인",
+        "브랜드 아이덴티티(로고, 테마컬러) 수립"
+      ],
+      "trouble_problem": "프로그래밍을 시작한 지 한 달밖에 안 된 상황이었기에 Figma나 Header·LNB 등에 대한 지식이 전무했습니다. 정보의 홍수 속에서 무엇을 만들어야 할지 알 수 없었습니다.",
+      "trouble_solution": "팀원들의 코딩 속도를 고려하여, 주관적 아이디어가 아닌 타 사이트를 분석하며 '구현 가능한 최소 기능(MVP)'을 골라 분류하는 체계적인 접근법으로 방향을 잡았습니다.",
+      "role": "팀 프로젝트 · UI/UX 디자인 전담",
+      "tech": ["HTML", "CSS", "JavaScript", "Node.js", "MySQL"],
+      "year": "2024",
+      "screenshots": [
+        "/screenshots/community-main.png",
+        "/screenshots/community-logo.png",
+        "/screenshots/community-login.png",
+        "/screenshots/community-write.png",
+        "/screenshots/community-read.png"
+      ],
+      "painting": {
+        "id": "school-of-athens",
+        "artist": "Raphael",
+        "title": "The School of Athens",
+        "year": "1511",
+        "metaphor": "벽화 속 인물들이 작은 사용자 아바타로 변한다.",
+        "image": "/paintings/04-school-of-athens.jpg",
+        "placeholder": "linear-gradient(180deg, #9B6B3A 0%, #C9A875 40%, #E8D4A8 80%, #F5E6C8 100%)"
+      }
+    },
+    {
+      "id": "shorts-classifier",
+      "number": "02",
+      "title": "S.I.R.I.S",
+      "subtitle": "한 잎의 풀이 분류된다",
+      "headline": "껍질을 넘어 내면으로: 데이터 편향성과의 싸움",
+      "summary": "생물 식별 시스템(S.I.R.I.S). AI 모델(YOLOv8) 학습을 위한 핵심인 익충 이미지 데이터셋을 직접 수집하고 정제했습니다. 단순히 사진을 모으는 것에 그치지 않고, 데이터를 다루며 AI의 본질적인 동작 원리를 깊이 이해하게 된 프로젝트입니다.",
+      "narrative": "단순한 개발 보조가 아닌, AI 모델 학습을 위한 데이터의 핵심 가치를 체감한 프로젝트입니다. 사진을 대충 모으는 것에 그치지 않고, 모델의 성능을 위해 데이터를 다루며 AI의 본질적인 동작 원리를 깊이 이해하게 되었습니다. 기능에만 초점을 맞추던 시각에서, 우리 프로젝트를 위한 올바른 방향을 설정하는 능력을 갖추게 되었습니다.",
+      "growth_role": "Data & AI Assistant",
+      "role_details": [
+        "객체탐지 모델을 위한 익충 데이터셋 크롤링 및 정제",
+        "AI 모델 학습 보조 및 테스트 진행"
+      ],
+      "trouble_problem": "초기에 수집한 데이터셋이 대부분 '흰 배경'에서 찍힌 표본 사진들이어, 모델이 흰 배경 자체를 곤충의 특징으로 오학습하는 과적합(Overfitting)이 발생했습니다. 실제 야외(나뭇잎, 흙)에서는 인식률이 급락했습니다.",
+      "trouble_solution": "AI 생성형 이미지 합성 및 데이터 증강(Augmentation) 기법을 도입해 배경 다양성을 확보했습니다. 데이터의 질이 모델의 성능을 결정한다는 것을 몸소 학습했습니다.",
+      "role": "팀 프로젝트 · 담당: AI 데이터셋 수집·정제·학습 보조",
+      "tech": ["Python", "YOLOv8", "TensorFlow", "Data Augmentation", "Web Scraping"],
+      "year": "2025",
+      "screenshots": [],
+      "painting": {
+        "id": "great-piece-of-turf",
+        "artist": "Albrecht Dürer",
+        "title": "Great Piece of Turf",
+        "year": "1503",
+        "metaphor": "한 포기의 풀잎이 곤충에게 분류된다.",
+        "image": "/paintings/03-great-piece-of-turf.jpg",
+        "placeholder": "linear-gradient(180deg, #4A5D3A 0%, #6B7F4F 50%, #8B9F6A 100%)"
+      }
+    },
+    {
+      "id": "map-blog",
+      "number": "03",
+      "title": "Map Blog",
+      "subtitle": "별이 GPS 핀이 되다",
+      "headline": "독립적인 풀스택 역량: 백그라운드의 한계 돌파",
+      "summary": "날짜마다 Google Maps 위치 핀을 찍어 추억을 기록하는 지도 기반 Android 블로그 앱입니다. 캘린더에서 날짜를 선택하면 그날의 지도 기록이 펼쳐지고, 지도 위에서 과거의 여정을 다시 돌아볼 수 있습니다. 앱 설계부터 UI, 데이터베이스, 지도 연동까지 전체를 혼자 개발했습니다.",
+      "narrative": "이전 프로젝트들에서 부분적인 역할을 수행했다면, Map Blog는 스스로 프론트엔드와 백엔드를 엮어낸 독립적 성장의 분기점입니다. 사용자의 위치 데이터를 트래킹하고 지도 UI에 실시간 동기화시키는 일련의 과정을 자체적으로 관리하며, '나 홀로 앱 구현이 가능한' 개발자로 도약했습니다.",
+      "growth_role": "Front/Back Full-Stack Integration",
+      "role_details": [
+        "지도 UI 및 백엔드 데이터스트림 실시간 연동 (전체 개발)",
+        "모바일 배터리 및 권한 최적화 아키텍처 구현"
+      ],
+      "trouble_problem": "사용자가 앱을 내리면 Android OS의 배터리 최적화 정책이 GPS 수집을 강제종료시켰습니다. 기록이 유실되는 치명적인 버그였습니다.",
+      "trouble_solution": "Foreground Service로 격상하고 WakeLock을 제어하여 기록 유실을 막았습니다. 동시에 수집된 좌표와 UI 메인스레드를 비동기 이벤트로 분리하여 렌더링 끊김도 완전히 제거했습니다.",
+      "role": "개인 프로젝트 · 앱 전체 개발",
+      "tech": ["Android", "Kotlin", "Google Maps API", "SQLite"],
+      "year": "2025",
+      "apk": "/mapblog.apk",
+      "screenshots": [
+        "/screenshots/mapblog-map.png",
+        "/screenshots/mapblog-05.jpg",
+        "/screenshots/mapblog-04.jpg",
+        "/screenshots/mapblog-01.jpg",
+        "/screenshots/mapblog-03.jpg"
+      ],
+      "painting": {
+        "id": "starry-night",
+        "artist": "Van Gogh",
+        "title": "The Starry Night",
+        "year": "1889",
+        "metaphor": "소용돌이치는 별 하나가 GPS 핀이 되어 떨어진다.",
+        "image": "/paintings/02-starry-night.jpg",
+        "placeholder": "linear-gradient(180deg, #1B3A5C 0%, #2C5C8A 30%, #F4D460 80%, #E8B040 100%)"
+      }
+    },
+    {
+      "id": "sign-talker",
+      "number": "04",
+      "title": "Sign-Talker",
+      "subtitle": "수어로 통화하다",
+      "headline": "집요한 파고들기: 권한 충돌과 미지의 버그 해결",
+      "summary": "수어 동작을 카메라로 실시간 인식해 음성으로 변환, 수어 사용자와 청자가 전화로 직접 대화할 수 있는 Android 앱입니다. 이강건은 통화 UI 전체, WebSocket 실시간 연결, AWS EC2 서버 배포를 전담했으며 AI 수어 인식 모듈은 팀원이 개발했습니다.",
+      "narrative": "미약하게 팀을 돕던 저는, 네 번째 프로젝트에 이르러 앱의 근간인 전화 기능 전부를 책임지는 리더로 성장했습니다. 안드로이드 앱의 전화 기능 로직을 완벽하게 세팅하여, 팀원들은 본인들의 인공지능 기능만 플러그인처럼 쉽게 추가할 수 있도록 개발환경을 제공했습니다. 이전의 프로젝트들을 통해 제가 진정으로 개발자가 된 시발점의 프로젝트라고 생각합니다.",
+      "growth_role": "Android Architecture Lead",
+      "role_details": [
+        "통화 관련 기능(오디오·카메라·권한) End-to-End 개발",
+        "팀원들의 병렬 개발이 가능한 모듈형 구조 설계"
+      ],
+      "trouble_problem": "통화 관련 모든 기능을 엮다 보니 복잡한 기기 권한 충돌(Permission Conflicts) 이슈가 터졌습니다. AI 챗봇조차 명확한 답을 주지 못하는 막막한 상황이었습니다.",
+      "trouble_solution": "해외 개발자 커뮤니티(Reddit, GitHub)를 직접 파고들며 유사 사례를 찾아 원인을 규명하고 독자적인 해결책을 적용했습니다. 이 집요함이 저의 문제해결력을 증명하는 순간이었습니다.",
+      "role": "팀 프로젝트 · 팀원: 주지훈 / 담당: 통화 기능 전체 (통화 UI · WebSocket · AWS EC2 배포)",
+      "github": "https://github.com/Cherrytastdonut/Sign-App",
+      "tech": ["Android", "Kotlin", "MediaPipe", "Python", "Flask", "Node.js", "WebSocket", "AWS EC2"],
+      "year": "2025",
+      "screenshots": [
+        "/screenshots/sign-talker-02.jpg",
+        "/screenshots/sign-talker-poster.png",
+        "/screenshots/sign-talker-01.jpg",
+        "/screenshots/sign-talker-05.jpg",
+        "/screenshots/sign-talker-04.jpg",
+        "/screenshots/sign-talker-03.jpg"
+      ],
+      "painting": {
+        "id": "creation-of-adam",
+        "artist": "Michelangelo",
+        "title": "The Creation of Adam",
+        "year": "1512",
+        "metaphor": "두 손가락 사이의 빈 공간에 화면이 떠오른다.",
+        "image": "/paintings/01-creation-of-adam.jpg",
+        "placeholder": "linear-gradient(135deg, #E8C896 0%, #B89968 40%, #5C4426 100%)"
+      }
+    }
+  ],
+  "recovery": {
+    "id": "manifesto-bridge",
+    "number": "05",
+    "title": "곧 다섯 번째 명화로 이어진다",
+    "subtitle": "자화상으로 가는 다리",
+    "link": "/manifesto",
+    "linkLabel": "자화상으로",
+    "background": "var(--color-gold)"
+  }
+}
